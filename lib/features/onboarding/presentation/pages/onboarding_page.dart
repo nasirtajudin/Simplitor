@@ -87,13 +87,13 @@ class _OnboardingPageState extends State<OnboardingPage> {
           Positioned.fill(
             child: SafeArea(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 28),
+                padding: const EdgeInsets.symmetric(horizontal: 24),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    const SizedBox(height: 14),
+                    const SizedBox(height: 10),
                     _buildHeader(),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 20),
                     Expanded(child: _buildStep()),
                   ],
                 ),
@@ -111,38 +111,45 @@ class _OnboardingPageState extends State<OnboardingPage> {
       children: <Widget>[
         Row(
           children: <Widget>[
-            AnimatedSwitcher(
-              duration: const Duration(milliseconds: 200),
-              child: _step == 0
-                  ? const SizedBox(
-                      key: ValueKey<String>('noback'), width: 48, height: 48)
-                  : IconButton(
-                      key: const ValueKey<String>('back'),
-                      onPressed: () => setState(() => _step -= 1),
-                      icon: const Icon(Icons.arrow_back_rounded,
-                          size: 22, color: AppColors.textSecondary),
-                    ),
-            ),
+            _step == 0
+                ? const SizedBox(width: 44, height: 44)
+                : IconButton(
+                    onPressed: () => setState(() => _step -= 1),
+                    icon: const Icon(Icons.arrow_back_rounded,
+                        size: 22, color: AppColors.textSecondary),
+                  ),
             const Spacer(),
-            const SimplitorMark(size: 36),
+            const SimplitorMark(size: 34),
           ],
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: 4),
         const Text(
           "Let's collect your information",
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
           style: TextStyle(
-            fontSize: 23,
+            fontSize: 22,
             fontWeight: FontWeight.w700,
-            letterSpacing: -0.3,
+            letterSpacing: -0.4,
+            height: 1.3,
             color: AppColors.textPrimary,
           ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 8),
+        const Text(
+          'Personalize your experience — your information stays private and secure.',
+          style: TextStyle(
+            fontSize: 13.5,
+            height: 1.55,
+            color: AppColors.textSecondary,
+          ),
+        ),
+        const SizedBox(height: 16),
         Row(
           children: <Widget>[
             Container(
               padding:
-                  const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
               decoration: BoxDecoration(
                 color: AppColors.accent.withOpacity(0.14),
                 borderRadius: BorderRadius.circular(999),
@@ -164,15 +171,25 @@ class _OnboardingPageState extends State<OnboardingPage> {
               child: LayoutBuilder(
                 builder:
                     (BuildContext context, BoxConstraints constraints) {
-                  return AnimatedContainer(
-                    duration: const Duration(milliseconds: 420),
-                    curve: Curves.easeOutCubic,
+                  return Container(
                     height: 5,
-                    width: constraints.maxWidth * (_step + 1) / 3,
                     decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.07),
                       borderRadius: BorderRadius.circular(999),
-                      gradient: const LinearGradient(
-                        colors: <Color>[AppColors.accentDeep, AppColors.accent],
+                    ),
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 420),
+                      curve: Curves.easeOutCubic,
+                      height: 5,
+                      width: constraints.maxWidth * (_step + 1) / 3,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(999),
+                        gradient: const LinearGradient(
+                          colors: <Color>[
+                            AppColors.accentDeep,
+                            AppColors.accent
+                          ],
+                        ),
                       ),
                     ),
                   );
@@ -194,9 +211,10 @@ class _OnboardingPageState extends State<OnboardingPage> {
           FadeTransition(
         opacity: animation,
         child: SlideTransition(
-          position: Tween<Offset>(begin: const Offset(0, 0.03), end: Offset.zero)
-              .animate(CurvedAnimation(
-                  parent: animation, curve: Curves.easeOutCubic)),
+          position:
+              Tween<Offset>(begin: const Offset(0, 0.03), end: Offset.zero)
+                  .animate(CurvedAnimation(
+                      parent: animation, curve: Curves.easeOutCubic)),
           child: child,
         ),
       ),

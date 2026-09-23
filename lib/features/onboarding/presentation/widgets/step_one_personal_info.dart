@@ -33,6 +33,9 @@ class _StepOnePersonalInfoState extends State<StepOnePersonalInfo> {
     super.dispose();
   }
 
+  /// Rebuilds on every keystroke so the Continue button enables live.
+  void _refresh() => setState(() {});
+
   bool get _nameValid => _name.text.trim().length >= 2;
 
   bool get _ageValid {
@@ -68,89 +71,74 @@ class _StepOnePersonalInfoState extends State<StepOnePersonalInfo> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 const FieldLabel('Full name'),
-                const SizedBox(height: 8),
+                const SizedBox(height: 10),
                 AppTextField(
                   controller: _name,
-                  hint: 'e.g. Abebe Kebede',
+                  hint: 'Your full name',
+                  icon: Icons.person_rounded,
                   textCapitalization: TextCapitalization.words,
                   textInputAction: TextInputAction.next,
+                  onChanged: (_) => _refresh(),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 20),
           SectionReveal(
-            delay: 90,
+            delay: 100,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 const FieldLabel('Age'),
-                const SizedBox(height: 8),
+                const SizedBox(height: 10),
                 AppTextField(
                   controller: _age,
-                  hint: 'e.g. 19',
+                  hint: 'Your age',
+                  icon: Icons.cake_rounded,
                   keyboardType: TextInputType.number,
                   inputFormatters: <TextInputFormatter>[
                     FilteringTextInputFormatter.digitsOnly
                   ],
                   maxLength: 3,
                   textInputAction: TextInputAction.next,
+                  onChanged: (_) => _refresh(),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 20),
           SectionReveal(
-            delay: 180,
+            delay: 200,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 const FieldLabel('Phone number'),
-                const SizedBox(height: 8),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    Container(
-                      alignment: Alignment.center,
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      decoration: BoxDecoration(
-                        color: AppColors.surface,
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(
-                          color: Colors.white.withOpacity(0.08),
-                          width: 1.2,
-                        ),
-                      ),
-                      child: const Text(
-                        '+251',
-                        style: TextStyle(
-                          fontSize: 15.5,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.accentSoft,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: AppTextField(
-                        controller: _phone,
-                        hint: '9XX XXX XXX',
-                        keyboardType: TextInputType.phone,
-                        inputFormatters: <TextInputFormatter>[
-                          FilteringTextInputFormatter.digitsOnly
-                        ],
-                        maxLength: 9,
-                        textInputAction: TextInputAction.done,
-                      ),
-                    ),
+                const SizedBox(height: 10),
+                AppTextField(
+                  controller: _phone,
+                  hint: '9XX XXX XXX',
+                  keyboardType: TextInputType.phone,
+                  inputFormatters: <TextInputFormatter>[
+                    FilteringTextInputFormatter.digitsOnly
                   ],
+                  maxLength: 9,
+                  textInputAction: TextInputAction.done,
+                  onChanged: (_) => _refresh(),
+                  leading: const Text(
+                    '+251',
+                    style: TextStyle(
+                      fontSize: 15.5,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.accentSoft,
+                    ),
+                  ),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 34),
+          const SizedBox(height: 36),
           SectionReveal(
-            delay: 270,
+            delay: 300,
             child: PrimaryButton(
               label: 'Continue',
               onTap: _submit,
@@ -159,7 +147,7 @@ class _StepOnePersonalInfoState extends State<StepOnePersonalInfo> {
           ),
           const SizedBox(height: 18),
           SectionReveal(
-            delay: 330,
+            delay: 360,
             child: Center(
               child: TextButton(
                 onPressed: () => openExternalLink('https://google.com'),
